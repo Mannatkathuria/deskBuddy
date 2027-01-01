@@ -1,20 +1,3 @@
-// function Navbar({ setSection, logout }) {
-//     return (
-//       <div className="navbar">
-//         <h3>Desk Buddy</h3>
-//         <div>
-//           <button onClick={() => setSection("dashboard")}>Dashboard</button>
-//           <button onClick={() => setSection("time")}>Time</button>
-//           <button onClick={() => setSection("leave")}>Leave</button>
-//           <button onClick={logout}>Logout</button>
-//         </div>
-//       </div>
-//     );
-//   }
-  
-//   export default Navbar;
-
-//pages/Sidebar.js
 /**
  * Sidebar navigation component providing access to views and logout.
  * @param {Object} props - Component properties.

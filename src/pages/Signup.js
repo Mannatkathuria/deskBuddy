@@ -1,5 +1,5 @@
 //pages/Signup.js
-import signImg from "./login.png"; 
+import signImg from "../assets/auth-illustration.webp"; 
 
 function Signup({ setPage, darkMode, setDarkMode }) {
     const handleSignup = () => {
@@ -60,7 +60,7 @@ function Signup({ setPage, darkMode, setDarkMode }) {
   
             <img
               src={signImg}
-              alt="Illustration"
+              alt=""
               className="welcome-img"
             />
           </div>
