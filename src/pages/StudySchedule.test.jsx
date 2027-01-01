@@ -1,3 +1,4 @@
+import { vi } from "vitest";
 import { render, screen, fireEvent, act } from "@testing-library/react";
 import StudySchedule, {
   formatTime12,
@@ -11,7 +12,7 @@ import StudySchedule, {
 describe("StudySchedule Component", () => {
   beforeEach(() => {
     localStorage.clear();
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   test("helper functions format time and duration correctly", () => {
@@ -56,7 +57,7 @@ describe("StudySchedule Component", () => {
 
   test("generateUniqueSessionId prevents ID collisions", () => {
     const fixedTime = 1700000000000;
-    jest.spyOn(Date, "now").mockReturnValue(fixedTime);
+    vi.spyOn(Date, "now").mockReturnValue(fixedTime);
 
     const existingSessions = [{ id: fixedTime }, { id: fixedTime + 1 }];
     const uniqueId = generateUniqueSessionId(existingSessions);
@@ -82,8 +83,8 @@ describe("StudySchedule Component", () => {
   });
 
   test("handles storage quota exceeded errors gracefully", () => {
-    jest.spyOn(console, "error").mockImplementation(() => {});
-    jest.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
       throw new Error("QuotaExceededError");
     });
 
