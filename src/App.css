@@ -2561,3 +2561,10 @@ body.dark .schedule-delete-btn:hover {
   color: white;
   background: #ef4444;
 }
+
+/* Month view: seven columns, one per weekday. */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
