@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const DAYS_OF_WEEK = [
   "Monday",
@@ -388,7 +388,7 @@ function StudySchedule() {
       {/* Metrics Row */}
       <div className="schedule-metrics-row">
         <div className="metric-card">
-          <span className="metric-label">{statsDay}'s Study Time</span>
+          <span className="metric-label">{statsDay}&rsquo;s Study Time</span>
           <span className="metric-value">{totalStudyHoursFormatted}</span>
         </div>
         <div className="metric-card">

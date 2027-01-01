@@ -149,7 +149,7 @@ function TimeTracker() {
 
       {/* SESSION PANEL */}
       <div className="session-card">
-        <h3>Today's Sessions</h3>
+        <h3>Today&rsquo;s Sessions</h3>
 
         <div className="daily-total">
           Total Today: <strong>{formatTime(totalToday)}</strong>

@@ -78,14 +78,16 @@ function LeaveTracker() {
             aria-modal="true"
             aria-label="Add leave"
             onSubmit={addLeave}
-            onKeyDown={(e) => e.key === "Escape" && setSelectedDate(null)}
           >
             <h4>Add Leave</h4>
             <p>{selectedDate}</p>
 
             <input
               aria-label="Reason"
+              // Focus belongs in the dialog that the user has just opened.
+              // eslint-disable-next-line jsx-a11y/no-autofocus
               autoFocus
+              onKeyDown={(e) => e.key === "Escape" && setSelectedDate(null)}
               placeholder="Reason"
               value={reason}
               onChange={(e) => setReason(e.target.value)}

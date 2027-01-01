@@ -1,5 +1,5 @@
 import { vi } from "vitest";
-import { render, screen, fireEvent, act } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import StudySchedule, {
   formatTime12,
   calculateDuration,
