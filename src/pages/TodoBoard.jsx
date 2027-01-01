@@ -15,7 +15,8 @@ function TodoBoard() {
   const [tasks, setTasks] = useStoredState("hp_tasks", [], isRecordList);
   const [text, setText] = useState("");
 
-  const addTask = () => {
+  const addTask = (event) => {
+    event.preventDefault();
     if (!text.trim()) return;
 
     const randomHouse =
@@ -58,15 +59,15 @@ function TodoBoard() {
 
             <div className="actions">
               {status !== "todo" && (
-                <button onClick={() => moveTask(task.id, "todo")}>⬅</button>
+                <button aria-label="Move to To Do" onClick={() => moveTask(task.id, "todo")}>⬅</button>
               )}
               {status !== "progress" && (
-                <button onClick={() => moveTask(task.id, "progress")}>🪄</button>
+                <button aria-label="Move to In Progress" onClick={() => moveTask(task.id, "progress")}>🪄</button>
               )}
               {status !== "done" && (
-                <button onClick={() => moveTask(task.id, "done")}>✔</button>
+                <button aria-label="Mark as done" onClick={() => moveTask(task.id, "done")}>✔</button>
               )}
-              <button className="delete" onClick={() => deleteTask(task.id)}>
+              <button className="delete" aria-label="Delete task" onClick={() => deleteTask(task.id)}>
                 ✖
               </button>
             </div>
@@ -79,14 +80,15 @@ function TodoBoard() {
     <div className="hp-board">
       <h2>🪄 Wizard Tasks Board</h2>
 
-      <div className="add-task">
+      <form className="add-task" onSubmit={addTask}>
         <input
+          aria-label="New task"
           placeholder="Write your magical task..."
           value={text}
           onChange={e => setText(e.target.value)}
         />
-        <button onClick={addTask}>Cast Spell ✨</button>
-      </div>
+        <button type="submit">Cast Spell ✨</button>
+      </form>
 
       <div className="hp-grid">
         {renderColumn("📜 To Do", "todo")}

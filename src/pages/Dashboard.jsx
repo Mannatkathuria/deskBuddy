@@ -57,7 +57,6 @@ function Dashboard({ setUser, darkMode, setDarkMode }) {
       <main className="main">
         {/* ✅ Pass darkMode props to Topbar */}
         <Topbar
-          user={user}
           darkMode={darkMode}
           setDarkMode={setDarkMode}
         />

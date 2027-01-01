@@ -1,18 +1,23 @@
+import { useState } from "react";
 import { signIn } from "../lib/auth";
 import loginImg from "../assets/auth-illustration.webp";
 
 function Login({ setPage, setUser, darkMode, setDarkMode }) {
-  const handleLogin = async () => {
+  const [error, setError] = useState("");
+
+  const handleLogin = async (event) => {
+    event.preventDefault();
+    setError("");
     const username = document.getElementById("login-username").value.trim();
     const password = document.getElementById("login-password").value;
 
     try {
       const user = await signIn(username, password);
       if (user) setUser(user);
-      else alert("Invalid credentials");
+      else setError("Invalid username or password.");
     } catch (error) {
       console.error(error);
-      alert("Sign-in failed. Open the app over HTTPS or on localhost and try again.");
+      setError("Sign-in failed. Open the app over HTTPS or on localhost and try again.");
     }
   };
 
@@ -29,22 +34,31 @@ function Login({ setPage, setUser, darkMode, setDarkMode }) {
         <h2>Login</h2>
         <p className="subtitle">Enter your account details</p>
 
-        <input id="login-username" placeholder="Username" />
+        <form className="auth-form" onSubmit={handleLogin}>
+        <input id="login-username" aria-label="Username" autoComplete="username" placeholder="Username" />
         <input
-          id="login-password"
+          id="login-password" aria-label="Password" autoComplete="current-password"
           type="password"
           placeholder="Password"
         />
 
         <span className="forgot">Forgot Password?</span>
 
-        <button className="primary-btn" onClick={handleLogin}>
+        {error && (
+          <p className="form-error" role="alert">
+            {error}
+          </p>
+        )}
+
+        <button type="submit" className="primary-btn">
           Login
         </button>
+        </form>
 
         <div className="switch-row">
           <span>Don’t have an account?</span>
           <button
+            type="button"
             className="switch-btn"
             onClick={() => setPage("signup")}
           >

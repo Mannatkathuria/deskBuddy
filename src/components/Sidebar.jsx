@@ -1,3 +1,12 @@
+const LINKS = [
+  ["dashboard", "Dashboard"],
+  ["schedule", "Study Schedule"],
+  ["time", "Time Tracker"],
+  ["todo", "To Do"],
+  ["leave", "Leave Tracker"],
+  ["Contact", "Contact"],
+];
+
 /**
  * Sidebar navigation component providing access to views and logout.
  * @param {Object} props - Component properties.
@@ -11,44 +20,21 @@ function Sidebar({ setView, currentView, logout }) {
     <aside className="sidebar">
       <h2>🎓 Desk Buddy</h2>
 
-      <button
-        className={currentView === "dashboard" ? "active" : ""}
-        onClick={() => setView("dashboard")}
-      >
-        Dashboard
-      </button>
-      <button
-        className={currentView === "schedule" ? "active" : ""}
-        onClick={() => setView("schedule")}
-      >
-        Study Schedule
-      </button>
-      <button
-        className={currentView === "time" ? "active" : ""}
-        onClick={() => setView("time")}
-      >
-        Time Tracker
-      </button>
-      <button
-        className={currentView === "todo" ? "active" : ""}
-        onClick={() => setView("todo")}
-      >
-        To Do
-      </button>
-      <button
-        className={currentView === "leave" ? "active" : ""}
-        onClick={() => setView("leave")}
-      >
-        Leave Tracker
-      </button>
-      <button
-        className={currentView === "Contact" ? "active" : ""}
-        onClick={() => setView("Contact")}
-      >
-        Contact
-      </button>
+      <nav aria-label="Main">
+        {LINKS.map(([view, label]) => (
+          <button
+            key={view}
+            type="button"
+            className={currentView === view ? "active" : ""}
+            aria-current={currentView === view ? "page" : undefined}
+            onClick={() => setView(view)}
+          >
+            {label}
+          </button>
+        ))}
+      </nav>
 
-      <button className="logout" onClick={logout}>
+      <button type="button" className="logout" onClick={logout}>
         Logout
       </button>
     </aside>

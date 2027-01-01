@@ -1,15 +1,20 @@
+import { useState } from "react";
 //pages/Signup.js
 import { createAccount } from "../lib/auth";
 import signImg from "../assets/auth-illustration.webp"; 
 
 function Signup({ setPage, darkMode, setDarkMode }) {
-    const handleSignup = async () => {
+    const [error, setError] = useState("");
+
+    const handleSignup = async (event) => {
+      event.preventDefault();
+      setError("");
       const name = document.getElementById("name").value.trim();
       const username = document.getElementById("username").value.trim();
       const password = document.getElementById("password").value;
   
       if (!name || !username || !password) {
-        alert("Please fill all fields");
+        setError("Please fill all fields.");
         return;
       }
   
@@ -17,11 +22,10 @@ function Signup({ setPage, darkMode, setDarkMode }) {
         await createAccount({ name, username, password });
       } catch (error) {
         console.error(error);
-        alert("Could not create the account. Open the app over HTTPS or on localhost.");
+        setError("Could not create the account. Open the app over HTTPS or on localhost.");
         return;
       }
   
-      alert("Account created successfully!");
       setPage("login");
     };
   
@@ -38,17 +42,25 @@ function Signup({ setPage, darkMode, setDarkMode }) {
           <h2>Sign Up</h2>
           <p className="subtitle">Enter your account details</p>
   
-          <input id="name" placeholder="Full Name" />
-          <input id="username" placeholder="Username" />
-          <input id="password" type="password" placeholder="Password" />
+          <form className="auth-form" onSubmit={handleSignup}>
+          <input id="name" aria-label="Full Name" autoComplete="name" placeholder="Full Name" />
+          <input id="username" aria-label="Username" autoComplete="username" placeholder="Username" />
+          <input id="password" aria-label="Password" autoComplete="new-password" type="password" placeholder="Password" />
   
-          <button className="primary-btn" onClick={handleSignup}>
+          {error && (
+            <p className="form-error" role="alert">
+              {error}
+            </p>
+          )}
+
+          <button type="submit" className="primary-btn">
             Create Account
           </button>
+          </form>
   
           <div className="switch-row">
             <span>Already have an account?</span>
-            <button className="switch-btn" onClick={() => setPage("login")}>
+            <button type="button" className="switch-btn" onClick={() => setPage("login")}>
               Login
             </button>
           </div>

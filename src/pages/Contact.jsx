@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import "../App.css";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -44,14 +43,9 @@ const Contact = () => {
     const validationErrors = validate();
 
     if (Object.keys(validationErrors).length === 0) {
-      console.log("Form Submitted:", formData);
+      setErrors({});
       setSubmitted(true);
 
-      setFormData({
-        name: "",
-        email: "",
-        message: ""
-      });
     } else {
       setErrors(validationErrors);
     }
@@ -61,14 +55,17 @@ const Contact = () => {
     <div className="contact-container">
       <h2>Contact Us</h2>
 
-      {submitted && <p className="success">Message sent successfully!</p>}
+      {submitted && <p className="success" role="status">
+        This form is not connected to a server yet, so your message has not been sent.
+      </p>}
 
-      <form onSubmit={handleSubmit} className="contact-form">
+      <form noValidate onSubmit={handleSubmit} className="contact-form">
         
         <div className="form-group">
-          <label>Name</label>
+          <label htmlFor="contact-name">Name</label>
           <input
             type="text"
+            id="contact-name"
             name="name"
             value={formData.name}
             onChange={handleChange}
@@ -77,9 +74,10 @@ const Contact = () => {
         </div>
 
         <div className="form-group">
-          <label>Email</label>
+          <label htmlFor="contact-email">Email</label>
           <input
-            type="text"
+            type="email"
+            id="contact-email"
             name="email"
             value={formData.email}
             onChange={handleChange}
@@ -88,8 +86,9 @@ const Contact = () => {
         </div>
 
         <div className="form-group">
-          <label>Message</label>
+          <label htmlFor="contact-message">Message</label>
           <textarea
+            id="contact-message"
             name="message"
             rows="5"
             value={formData.message}

@@ -1,4 +1,4 @@
-function Topbar({ user, darkMode, setDarkMode }) {
+function Topbar({ darkMode, setDarkMode }) {
   return (
     <div className="topbar">
       <input

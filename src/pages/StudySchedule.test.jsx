@@ -185,13 +185,13 @@ describe("StudySchedule Component", () => {
 
     // Find delete buttons
     const deleteButtons = screen.getAllByRole("button", {
-      name: "✖",
+      name: "Delete session",
     });
     const initialCount = deleteButtons.length;
     fireEvent.click(deleteButtons[0]);
 
     const remainingDeleteButtons = screen.getAllByRole("button", {
-      name: "✖",
+      name: "Delete session",
     });
     expect(remainingDeleteButtons.length).toBe(initialCount - 1);
   });

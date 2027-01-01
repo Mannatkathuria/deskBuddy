@@ -17,9 +17,12 @@ function LeaveTracker() {
 
   const [selectedDate, setSelectedDate] = useState(null);
   const [reason, setReason] = useState("");
+  const [error, setError] = useState("");
 
-  const addLeave = () => {
-    if (!reason.trim()) return alert("Please enter reason");
+  const addLeave = (event) => {
+    event.preventDefault();
+    if (!reason.trim()) return setError("Please enter a reason.");
+    setError("");
 
     // One leave per day.
     if (!leaves.some((l) => l.date === selectedDate)) {
@@ -40,8 +43,9 @@ function LeaveTracker() {
 
       {/* WORKING DAYS */}
       <div className="leave-input">
-        <label>Total Working Days</label>
+        <label htmlFor="working-days">Total Working Days</label>
         <input
+          id="working-days"
           type="number"
           value={workingDays}
           min="0"
@@ -68,21 +72,37 @@ function LeaveTracker() {
       {/* MODAL */}
       {selectedDate && (
         <div className="leave-modal">
-          <div className="leave-dialog">
+          <form
+            className="leave-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Add leave"
+            onSubmit={addLeave}
+            onKeyDown={(e) => e.key === "Escape" && setSelectedDate(null)}
+          >
             <h4>Add Leave</h4>
             <p>{selectedDate}</p>
 
             <input
+              aria-label="Reason"
+              autoFocus
               placeholder="Reason"
               value={reason}
               onChange={(e) => setReason(e.target.value)}
             />
 
             <div className="modal-actions">
-              <button onClick={addLeave}>Save</button>
-              <button onClick={() => setSelectedDate(null)}>Cancel</button>
+              <button type="submit">Save</button>
+              <button type="button" onClick={() => setSelectedDate(null)}>
+                Cancel
+              </button>
             </div>
-          </div>
+            {error && (
+              <p className="form-error" role="alert">
+                {error}
+              </p>
+            )}
+          </form>
         </div>
       )}
     </div>
@@ -118,14 +138,14 @@ function Calendar({ month, year, setMonth, setYear, leaves, onSelectDate }) {
     <div className="calendar-wrapper">
       {/* HEADER */}
       <div className="calendar-header">
-        <button onClick={prevMonth}>◀</button>
+        <button type="button" aria-label="Previous month" onClick={prevMonth}>◀</button>
         <h4>
           {new Date(year, month).toLocaleString("default", {
             month: "long",
             year: "numeric",
           })}
         </h4>
-        <button onClick={nextMonth}>▶</button>
+        <button type="button" aria-label="Next month" onClick={nextMonth}>▶</button>
       </div>
 
       {/* DAYS */}
@@ -143,13 +163,15 @@ function Calendar({ month, year, setMonth, setYear, leaves, onSelectDate }) {
           const isLeave = leaveDates.includes(dateStr);
 
           return (
-            <div
+            <button
+              type="button"
               key={i}
               className={`day ${isLeave ? "leave" : ""}`}
+              aria-label={isLeave ? `${dateStr}, on leave` : dateStr}
               onClick={() => onSelectDate(dateStr)}
             >
               {i + 1}
-            </div>
+            </button>
           );
         })}
       </div>

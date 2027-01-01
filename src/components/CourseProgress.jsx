@@ -11,6 +11,7 @@ function CourseProgress({ course, goBack }) {
   /* ================= LOAD TASKS ================= */
   const [tasks, setTasks] = useStoredState(storageKey, [], isRecordList);
 
+  const [error, setError] = useState("");
   const [task, setTask] = useState("");
   const [deadline, setDeadline] = useState("");
   const [progress, setProgress] = useState(0);
@@ -36,12 +37,14 @@ function CourseProgress({ course, goBack }) {
   }, [tasks, storageKey, TOTAL_LESSONS]);
 
   /* ================= ADD TASK ================= */
-  const addTask = () => {
+  const addTask = (event) => {
+    event.preventDefault();
     if (!task || !deadline) {
-      alert("Fill all fields");
+      setError("Fill all fields.");
       return;
     }
 
+    setError("");
     setTasks((prev) => [
       ...prev,
       {
@@ -73,8 +76,9 @@ function CourseProgress({ course, goBack }) {
       <h2>{course} – Progress Tracker</h2>
 
       {/* ADD TASK */}
-      <div className="task-form">
+      <form className="task-form" onSubmit={addTask}>
         <input
+          aria-label="Topic or task"
           placeholder="Topic / Task"
           value={task}
           onChange={(e) => setTask(e.target.value)}
@@ -82,12 +86,14 @@ function CourseProgress({ course, goBack }) {
 
         <input
           type="date"
+          aria-label="Deadline"
           value={deadline}
           onChange={(e) => setDeadline(e.target.value)}
         />
 
         {/* safer progress selector */}
         <select
+          aria-label="Status"
           value={progress}
           onChange={(e) =>
             setProgress(Number(e.target.value))
@@ -97,8 +103,13 @@ function CourseProgress({ course, goBack }) {
           <option value={100}>Completed</option>
         </select>
 
-        <button onClick={addTask}>Add</button>
-      </div>
+        <button type="submit">Add</button>
+      </form>
+      {error && (
+        <p className="form-error" role="alert">
+          {error}
+        </p>
+      )}
 
       {/* TABLE */}
       <div className="progress-table-wrapper">

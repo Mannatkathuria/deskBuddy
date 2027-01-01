@@ -2552,3 +2552,31 @@ body.dark .schedule-delete-btn:hover {
   }
 
 }
+/* Wrappers added for semantics; they must not change the layout. */
+.auth-form,
+.sidebar nav {
+  display: contents;
+}
+
+.form-error {
+  color: #ef4444;
+  margin: 0 0 12px;
+}
+
+.calendar-grid button.day {
+  border: none;
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+  color: #1f2937;
+  background: #f9fafb;
+}
+
+.calendar-grid button.day:hover {
+  background: #e2e8f0;
+}
+
+.calendar-grid button.day.leave {
+  color: white;
+  background: #ef4444;
+}

@@ -684,6 +684,7 @@ function StudySchedule() {
                       className="schedule-delete-btn"
                       onClick={() => handleDeleteSession(session.id)}
                       title="Delete session"
+                      aria-label="Delete session"
                     >
                       ✖
                     </button>
