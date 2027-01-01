@@ -42,50 +42,47 @@ This project showcases component-based architecture, efficient state management,
 ## 📂 Folder Structure
 
 ```text
-desk-buddy/
-├── public/              # Static assets (favicon, index.html)
-├── src/
-│   ├── assets/          # Project screenshots & illustrations
-│   │   ├── homepage.png
-│   │   ├── leavetracker.png
-│   │   ├── timetracker.png
-│   │   └── todo.png
-│   ├── components/      # Reusable UI components
-│   ├── pages/           # Main page views/layouts
-│   ├── App.js           # Main component logic
-│   ├── App.css          # App-wide styles
-│   ├── App.test.js      # Testing file
-│   ├── index.js         # Entry point
-│   └── index.css        # Global styles
-├── .gitignore           # Files to ignore in Git
-├── package.json         # Project dependencies & scripts
-└── README.md            # Project documentation
+src/
+├── assets/       # Screenshots and illustration
+├── components/   # Reusable UI components
+├── constants/    # Course configuration
+├── hooks/        # useStoredState
+├── lib/          # Storage and sign-in helpers
+├── pages/        # Views
+├── App.jsx
+└── index.jsx
 ```
 
-## 🛠️ Getting Started (Local Setup)
+## 🛠️ Getting Started
 
-Follow these steps to get a local copy up and running:
-
-## 1️⃣ Clone the repository
+Requires Node.js 22.12 or newer.
 
 ```bash
-git clone [https://github.com/your-username/desk-buddy.git](https://github.com/your-username/desk-buddy.git)
-cd desk-buddy
-```
-
-## 2️⃣ Install Dependencies
-
-```bash
-npm install
-```
-
-## 3️⃣ Start the Development Server
-
-```bash
+git clone https://github.com/Mannatkathuria/deskBuddy.git
+cd deskBuddy
+npm ci
 npm start
 ```
 
-Your app will run at: http://localhost:3000
+The app runs at http://localhost:3000.
+
+| Command          | Purpose                    |
+| :--------------- | :------------------------- |
+| `npm start`      | Development server         |
+| `npm test`       | Run tests once             |
+| `npm run lint`   | ESLint                     |
+| `npm run format` | Format with Prettier       |
+| `npm run build`  | Production build in build/ |
+
+## 🔒 Limitations
+
+All data, including the account, stays in your browser. The sign-in screen is not real security.
+Passwords are stored as salted hashes, and there is no password recovery. The contact form does not
+send anything yet.
+
+## 🖼️ Credits
+
+Sign-in illustration by [vectorjuice / Freepik](https://www.freepik.com).
 
 ## 👩‍🎓 Authors
 
