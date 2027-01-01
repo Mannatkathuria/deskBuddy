@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { readJSON } from "../lib/storage";
 import Sidebar from "../components/Sidebar";
 import Topbar from "../components/Topbar";
 import TimeTracker from "./TimeTracker";
@@ -25,9 +26,7 @@ function Dashboard({ setUser, darkMode, setDarkMode }) {
   const user = JSON.parse(localStorage.getItem("user"));
 
   const getCourseProgress = (courseName, totalLessons) => {
-    const data = JSON.parse(
-      localStorage.getItem(`course_${courseName}_summary`)
-    );
+    const data = readJSON(`course_${courseName}_summary`, null);
 
     return {
       completed: data?.completedLessons || 0,

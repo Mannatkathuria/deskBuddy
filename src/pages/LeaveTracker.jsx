@@ -1,4 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import useStoredState from "../hooks/useStoredState";
+import { isRecordList } from "../lib/storage";
 
 /* ======================
    MAIN COMPONENT
@@ -6,24 +8,15 @@ import { useState, useEffect } from "react";
 function LeaveTracker() {
   const today = new Date();
 
-  const [workingDays, setWorkingDays] = useState(
-    Number(localStorage.getItem("workingDays")) || 200
-  );
+  const [workingDays, setWorkingDays] = useStoredState("workingDays", 200, Number.isFinite);
 
-  const [leaves, setLeaves] = useState(
-    JSON.parse(localStorage.getItem("leaveData")) || []
-  );
+  const [leaves, setLeaves] = useStoredState("leaveData", [], isRecordList);
 
   const [month, setMonth] = useState(today.getMonth());
   const [year, setYear] = useState(today.getFullYear());
 
   const [selectedDate, setSelectedDate] = useState(null);
   const [reason, setReason] = useState("");
-
-  useEffect(() => {
-    localStorage.setItem("leaveData", JSON.stringify(leaves));
-    localStorage.setItem("workingDays", workingDays);
-  }, [leaves, workingDays]);
 
   const addLeave = () => {
     if (!reason) return alert("Please enter reason");

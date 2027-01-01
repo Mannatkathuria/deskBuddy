@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import useStoredState from "../hooks/useStoredState";
+import { isRecordList, writeJSON } from "../lib/storage";
 
 function CourseProgress({ course, goBack }) {
   const storageKey = `course_${course}`;
@@ -14,18 +16,11 @@ function CourseProgress({ course, goBack }) {
   const TOTAL_LESSONS = COURSE_TOTALS[course] || 0;
 
   /* ================= LOAD TASKS ================= */
-  const [tasks, setTasks] = useState(() => {
-    return JSON.parse(localStorage.getItem(storageKey)) || [];
-  });
+  const [tasks, setTasks] = useStoredState(storageKey, [], isRecordList);
 
   const [task, setTask] = useState("");
   const [deadline, setDeadline] = useState("");
   const [progress, setProgress] = useState(0);
-
-  /* ================= SAVE TASK LIST ================= */
-  useEffect(() => {
-    localStorage.setItem(storageKey, JSON.stringify(tasks));
-  }, [tasks, storageKey]);
 
   /* ================= SAVE COURSE SUMMARY ================= */
   useEffect(() => {
@@ -38,14 +33,11 @@ function CourseProgress({ course, goBack }) {
         ? 0
         : Math.round((completed / TOTAL_LESSONS) * 100);
 
-    localStorage.setItem(
-      `${storageKey}_summary`,
-      JSON.stringify({
-        completedLessons: completed,
-        totalLessons: TOTAL_LESSONS,
-        progress: percent
-      })
-    );
+    writeJSON(`${storageKey}_summary`, {
+      completedLessons: completed,
+      totalLessons: TOTAL_LESSONS,
+      progress: percent
+    });
   }, [tasks, storageKey, TOTAL_LESSONS]);
 
   /* ================= ADD TASK ================= */

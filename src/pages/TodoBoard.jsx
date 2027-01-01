@@ -1,4 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import useStoredState from "../hooks/useStoredState";
+import { isRecordList } from "../lib/storage";
 
 const houses = ["Gryffindor", "Slytherin", "Ravenclaw", "Hufflepuff"];
 
@@ -10,14 +12,8 @@ const houseColors = {
 };
 
 function TodoBoard() {
-  const [tasks, setTasks] = useState(
-    JSON.parse(localStorage.getItem("hp_tasks")) || []
-  );
+  const [tasks, setTasks] = useStoredState("hp_tasks", [], isRecordList);
   const [text, setText] = useState("");
-
-  useEffect(() => {
-    localStorage.setItem("hp_tasks", JSON.stringify(tasks));
-  }, [tasks]);
 
   const addTask = () => {
     if (!text.trim()) return;
