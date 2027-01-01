@@ -1,16 +1,18 @@
 /* ======================
    THEME VARIABLES
 
+   */
+
 :root {
-  --bg-main: #EBD5AB;
+  --bg-main: #ebd5ab;
   --bg-content: #f2e6ce;
   --bg-card: #ffffff;
   --text-main: #1f2937;
   --text-muted: #6b7280;
 
   --primary: #296374;
-  --primary-light: #629FAD;
-  --sidebar-bg: #0C2C55;
+  --primary-light: #629fad;
+  --sidebar-bg: #0c2c55;
 }
 
 body.dark {
@@ -20,13 +22,15 @@ body.dark {
   --text-main: #f9fafb;
   --text-muted: #9ca3af;
 
-  --primary: #629FAD;
-  --primary-light: #5DD3B6;
-  --sidebar-bg: #0C2C55;
+  --primary: #629fad;
+  --primary-light: #5dd3b6;
+  --sidebar-bg: #0c2c55;
 }
 
 /* ======================
    GLOBAL
+
+   */
 
 * {
   box-sizing: border-box;
@@ -37,7 +41,9 @@ body {
   font-family: "Inter", "Segoe UI", sans-serif;
   background: var(--bg-main);
   color: var(--text-main);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 button,
@@ -57,7 +63,9 @@ select {
 .calendar-wrapper,
 .tracker-card,
 .session-card {
-  transition: background-color 0.3s ease, color 0.3s ease,
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
     border-color 0.3s ease;
 }
 
@@ -80,6 +88,7 @@ textarea::placeholder {
 
 /* ======================
    LAYOUT
+   */
 
 .layout {
   display: flex;
@@ -110,7 +119,7 @@ textarea::placeholder {
 }
 
 .sidebar button:hover {
-  background: rgba(255,255,255,0.15);
+  background: rgba(255, 255, 255, 0.15);
 }
 
 .sidebar button.active {
@@ -132,6 +141,7 @@ textarea::placeholder {
 
 /* ======================
    TOPBAR
+   */
 
 .topbar {
   display: flex;
@@ -162,6 +172,7 @@ textarea::placeholder {
 
 /* ======================
    CARDS
+   */
 
 .card,
 .panel,
@@ -182,6 +193,7 @@ textarea::placeholder {
 
 /* ======================
    BUTTONS
+   */
 
 .primary-btn,
 .course-btn,
@@ -202,15 +214,9 @@ textarea::placeholder {
   background: var(--primary-light);
 }
 
-
-
-
-
-
-
-
 /* ======================
    MAIN LAYOUT
+   */
 .auth-wrapper {
   display: flex;
   height: 100vh;
@@ -218,6 +224,7 @@ textarea::placeholder {
 
 /* ======================
    LEFT PANEL (LOGIN / SIGNUP)
+   */
 .auth-left {
   width: 40%;
   background: #0b0f19;
@@ -263,7 +270,7 @@ textarea::placeholder {
    PRIMARY BUTTON (SOLID)
    ====================== */
 .primary-btn {
-  background: #629FAD; /* ⭐ MAIN COLOR */
+  background: #629fad; /* ⭐ MAIN COLOR */
   border: none;
   padding: 14px;
   border-radius: 10px;
@@ -271,11 +278,13 @@ textarea::placeholder {
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
 }
 
 .primary-btn:hover {
-  background: #5DD3B6;
+  background: #5dd3b6;
   transform: translateY(-1px);
 }
 
@@ -310,7 +319,7 @@ textarea::placeholder {
    ====================== */
 .auth-right {
   width: 60%;
-  background: #0C2C55; /* ⭐ MAIN COLOR */
+  background: #0c2c55; /* ⭐ MAIN COLOR */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -320,7 +329,7 @@ textarea::placeholder {
 .welcome-card {
   width: 85%;
   height: 85%;
-  background: #0C2C55; /* slightly lighter shade */
+  background: #0c2c55; /* slightly lighter shade */
   border-radius: 28px;
   padding: 60px;
   color: white;
@@ -360,6 +369,7 @@ textarea::placeholder {
 
 /* ======================
    RESPONSIVE
+   */
 @media (max-width: 900px) {
   .auth-right {
     display: none;
@@ -370,21 +380,17 @@ textarea::placeholder {
   }
 }
 
-
-
-
 /* ======================
    APP LAYOUT
+   */
 .layout {
   display: flex;
   height: 100vh;
 }
 
-
-
-
 /* ======================
    TOP BAR
+   */
 .topbar {
   display: flex;
   justify-content: space-between;
@@ -403,6 +409,7 @@ textarea::placeholder {
 
 /* ======================
    WELCOME CARD
+   */
 .welcome {
   background: #296374;
   color: #ffffff;
@@ -423,6 +430,7 @@ textarea::placeholder {
 
 /* ======================
    STATS CARDS
+   */
 .cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -436,7 +444,7 @@ textarea::placeholder {
   border-radius: 18px;
   font-size: 20px;
   font-weight: 700;
-  border-left: 6px solid #629FAD;
+  border-left: 6px solid #629fad;
 }
 
 .card span {
@@ -449,13 +457,14 @@ textarea::placeholder {
 
 /* ======================
    SUBJECTS
+   */
 .subjects {
   display: flex;
   gap: 14px;
 }
 
 .subject {
-  background: #629FAD;
+  background: #629fad;
   color: #ffffff;
   padding: 14px 20px;
   border-radius: 14px;
@@ -474,6 +483,7 @@ textarea::placeholder {
 
 /* ======================
    LEAVE TRACKER
+   */
 .leave-input {
   margin-bottom: 20px;
 }
@@ -492,6 +502,7 @@ textarea::placeholder {
 
 /* ======================
    DONUT CHART
+   */
 .donut {
   display: flex;
   flex-direction: column;
@@ -507,6 +518,7 @@ textarea::placeholder {
 
 /* ======================
    CALENDAR WRAPPER
+   */
 .calendar-wrapper {
   background: #ffffff;
   border-radius: 16px;
@@ -541,7 +553,6 @@ textarea::placeholder {
   background: #296374;
 }
 
-
 /* DAY LABELS */
 .day-label {
   text-align: center;
@@ -559,7 +570,9 @@ textarea::placeholder {
   cursor: pointer;
   font-weight: 600;
   color: #1f2937;
-  transition: background 0.2s ease, transform 0.15s ease;
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease;
 }
 
 .day:hover {
@@ -567,9 +580,9 @@ textarea::placeholder {
   transform: scale(1.05);
 }
 
-
 /* ======================
    LEAVE COUNT
+   */
 .leave-count {
   font-size: 15px;
   margin-bottom: 10px;
@@ -577,6 +590,7 @@ textarea::placeholder {
 
 /* ======================
    MODAL
+   */
 .leave-modal {
   position: fixed;
   inset: 0;
@@ -585,8 +599,6 @@ textarea::placeholder {
   place-items: center;
   z-index: 50;
 }
-
-
 
 .leave-modal h4 {
   margin-bottom: 8px;
@@ -630,8 +642,6 @@ textarea::placeholder {
   background: #296374;
 }
 
-
-
 /* //old  */
 .panel {
   background: #ffffff;
@@ -656,7 +666,7 @@ textarea::placeholder {
 }
 
 .panel button:hover {
-  background: #629FAD;
+  background: #629fad;
 }
 
 .calendar {
@@ -711,6 +721,7 @@ textarea::placeholder {
 
 /* ======================
    HARRY POTTER TODO
+   */
 
 .hp-board {
   padding: 30px;
@@ -767,7 +778,7 @@ textarea::placeholder {
   padding: 14px;
   border-radius: 12px;
   margin-bottom: 12px;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
 }
 
 .hp-card p {
@@ -799,6 +810,7 @@ textarea::placeholder {
 
 /* ======================
    COURSES SECTION
+   */
 
 .courses-section {
   margin-top: 30px;
@@ -823,7 +835,9 @@ textarea::placeholder {
   border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .course-card:hover {
@@ -843,7 +857,7 @@ textarea::placeholder {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.65), transparent);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent);
 }
 
 .course-title {
@@ -879,7 +893,7 @@ textarea::placeholder {
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #296374, #629FAD);
+  background: linear-gradient(90deg, #296374, #629fad);
   border-radius: 999px;
 }
 
@@ -964,9 +978,9 @@ textarea::placeholder {
   align-items: center;
 }
 
-
 /* =====================================================
    DARK MODE SAFE OVERRIDES (DO NOT DELETE ANYTHING ABOVE)
+   */
 
 body.dark .card,
 body.dark .panel,
@@ -999,7 +1013,7 @@ body.dark .progress-table th {
 }
 
 body.dark .progress-table tr:hover {
-  background: rgba(255,255,255,0.05) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
 }
 
 body.dark .day {
@@ -1028,7 +1042,7 @@ body.dark .day:hover {
   border-radius: 24px;
   padding: 36px;
   text-align: center;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
 }
 
 /* TITLE */
@@ -1092,7 +1106,7 @@ body.dark .day:hover {
   background: var(--bg-card);
   border-radius: 24px;
   padding: 26px;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
 }
 
 .session-card h3 {
@@ -1126,7 +1140,6 @@ body.dark .day:hover {
     grid-template-columns: 1fr;
   }
 }
-
 
 /* CLOCK FLOAT EFFECT */
 .tracker-card svg {
@@ -1162,13 +1175,15 @@ body.dark .day:hover {
 /* BUTTON PRESS FEEDBACK */
 .primary-btn,
 .secondary-btn {
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .primary-btn:hover,
 .secondary-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
 }
 
 .primary-btn:active,
@@ -1224,17 +1239,20 @@ body.dark .day:hover {
 /* Smooth card hover depth */
 .tracker-card,
 .session-card {
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .tracker-card:hover,
 .session-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
 }
 
 /* ======================
    CONTACT PAGE
+   */
 
 .contact-container {
   max-width: 520px;
@@ -1242,7 +1260,7 @@ body.dark .day:hover {
   padding: 28px;
   background: var(--bg-card);
   border-radius: 10px;
-  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
   color: var(--text-main);
 }
 
@@ -1329,6 +1347,7 @@ body.dark .day:hover {
 }
 /* =================================
    RESPONSIVE TODO BOARD
+   */
 
 /* Tablet */
 @media screen and (max-width: 900px) {
@@ -1396,6 +1415,7 @@ body.dark .day:hover {
 }
 /* =================================
    TIME TRACKER RESPONSIVENESS
+   */
 
 @media screen and (max-width: 900px) {
   .tracker-container {
@@ -1455,6 +1475,7 @@ body.dark .day:hover {
 }
 /* =================================
    LEAVE TRACKER RESPONSIVENESS
+   */
 
 @media screen and (max-width: 900px) {
   .calendar-wrapper {
@@ -1549,10 +1570,10 @@ body.dark .day:hover {
 }
 /* =====================================
    DASHBOARD RESPONSIVENESS
+   */
 
 /* Tablet screens */
 @media screen and (max-width: 900px) {
-
   .welcome {
     width: 100%;
     padding: 24px;
@@ -1576,12 +1597,10 @@ body.dark .day:hover {
     width: 100%;
     min-width: 0;
   }
-
 }
 
 /* Mobile screens */
 @media screen and (max-width: 600px) {
-
   .welcome {
     padding: 18px;
     margin-bottom: 20px;
@@ -1631,12 +1650,10 @@ body.dark .day:hover {
   .course-body {
     padding: 14px;
   }
-
 }
 
 /* Very small mobile screens */
 @media screen and (max-width: 380px) {
-
   .welcome h1 {
     font-size: 19px;
   }
@@ -1648,14 +1665,12 @@ body.dark .day:hover {
   .card {
     padding: 14px;
   }
-
 }
 /* =====================================
    MOBILE RESPONSIVENESS - DESK BUDDY
 
 /* Tablet */
 @media screen and (max-width: 900px) {
-
   .layout {
     min-height: 100vh;
     height: auto;
@@ -1680,12 +1695,10 @@ body.dark .day:hover {
   .courses-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
 }
 
 /* Mobile */
 @media screen and (max-width: 600px) {
-
   .layout {
     flex-direction: column;
     min-height: 100vh;
@@ -1768,12 +1781,10 @@ body.dark .day:hover {
   .course-image {
     height: 180px;
   }
-
 }
 
 /* Small mobile devices */
 @media screen and (max-width: 380px) {
-
   .main {
     padding: 12px;
   }
@@ -1798,10 +1809,10 @@ body.dark .day:hover {
   .card {
     padding: 16px;
   }
-
 }
 /* =====================================
    LOGIN AND SIGNUP RESPONSIVENESS
+   */
 
 @media screen and (max-width: 900px) {
   .auth-wrapper {
@@ -1890,6 +1901,7 @@ body.dark .day:hover {
 }
 /* =====================================
    CONTACT PAGE RESPONSIVENESS
+   */
 
 @media screen and (max-width: 600px) {
   .contact-container {
@@ -1919,6 +1931,7 @@ body.dark .day:hover {
 }
 /* =====================================
    CONTACT PAGE RESPONSIVENESS
+   */
 
 @media screen and (max-width: 600px) {
   .contact-container {
@@ -1998,7 +2011,6 @@ body.dark .welcome-card p,
 body.dark .switch-row {
   color: var(--text-muted);
 }
-
 
 /* ======================
    STUDY SCHEDULE
@@ -2283,7 +2295,9 @@ body.dark .preset-chip {
   border-radius: 14px;
   background: var(--bg-content);
   border: 1px solid rgba(0, 0, 0, 0.05);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .schedule-card:hover {
@@ -2518,5 +2532,39 @@ body.dark .schedule-delete-btn:hover {
     width: 100%;
     justify-content: flex-end;
   }
+}
+/* Wrappers added for semantics; they must not change the layout. */
+.auth-form,
+.sidebar nav {
+  display: contents;
+}
 
+.form-error {
+  color: #ef4444;
+  margin: 0 0 12px;
+}
+
+.calendar-grid button.day {
+  border: none;
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+  color: #1f2937;
+  background: #f9fafb;
+}
+
+.calendar-grid button.day:hover {
+  background: #e2e8f0;
+}
+
+.calendar-grid button.day.leave {
+  color: white;
+  background: #ef4444;
+}
+
+/* Month view: seven columns, one per weekday. */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
 }
