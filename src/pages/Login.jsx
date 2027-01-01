@@ -1,21 +1,18 @@
+import { signIn } from "../lib/auth";
 import loginImg from "../assets/auth-illustration.webp";
 
 function Login({ setPage, setUser, darkMode, setDarkMode }) {
-  const handleLogin = () => {
-    const username = document.getElementById("login-username").value;
+  const handleLogin = async () => {
+    const username = document.getElementById("login-username").value.trim();
     const password = document.getElementById("login-password").value;
 
-    const savedUser = JSON.parse(localStorage.getItem("user"));
-
-    if (
-      savedUser &&
-      savedUser.username === username &&
-      savedUser.password === password
-    ) {
-      // ✅ THIS is the correct login
-      setUser(savedUser);
-    } else {
-      alert("Invalid credentials");
+    try {
+      const user = await signIn(username, password);
+      if (user) setUser(user);
+      else alert("Invalid credentials");
+    } catch (error) {
+      console.error(error);
+      alert("Sign-in failed. Open the app over HTTPS or on localhost and try again.");
     }
   };
 

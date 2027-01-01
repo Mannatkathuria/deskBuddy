@@ -1,10 +1,11 @@
 //pages/Signup.js
+import { createAccount } from "../lib/auth";
 import signImg from "../assets/auth-illustration.webp"; 
 
 function Signup({ setPage, darkMode, setDarkMode }) {
-    const handleSignup = () => {
-      const name = document.getElementById("name").value;
-      const username = document.getElementById("username").value;
+    const handleSignup = async () => {
+      const name = document.getElementById("name").value.trim();
+      const username = document.getElementById("username").value.trim();
       const password = document.getElementById("password").value;
   
       if (!name || !username || !password) {
@@ -12,10 +13,13 @@ function Signup({ setPage, darkMode, setDarkMode }) {
         return;
       }
   
-      localStorage.setItem(
-        "user",
-        JSON.stringify({ name, username, password })
-      );
+      try {
+        await createAccount({ name, username, password });
+      } catch (error) {
+        console.error(error);
+        alert("Could not create the account. Open the app over HTTPS or on localhost.");
+        return;
+      }
   
       alert("Account created successfully!");
       setPage("login");

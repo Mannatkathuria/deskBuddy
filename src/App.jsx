@@ -2,25 +2,25 @@ import { useState, useEffect } from "react";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Dashboard from "./pages/Dashboard";
+import { getSessionUser } from "./lib/auth";
+import { readItem, writeItem } from "./lib/storage";
 import "./App.css";
 
 function App() {
   const [page, setPage] = useState("login");
-  const [user, setUser] = useState(
-    JSON.parse(localStorage.getItem("user"))
-  );
+  const [user, setUser] = useState(getSessionUser);
 
   const [darkMode, setDarkMode] = useState(
-    localStorage.getItem("theme") === "dark"
+    readItem("theme") === "dark"
   );
 
   useEffect(() => {
     if (darkMode) {
       document.body.classList.add("dark");
-      localStorage.setItem("theme", "dark");
+      writeItem("theme", "dark");
     } else {
       document.body.classList.remove("dark");
-      localStorage.setItem("theme", "light");
+      writeItem("theme", "light");
     }
   }, [darkMode]);
 

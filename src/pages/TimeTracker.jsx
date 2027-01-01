@@ -1,8 +1,9 @@
 import { useState, useRef, useEffect } from "react";
+import { getAccount } from "../lib/auth";
 
 function TimeTracker() {
   /* ================= USER ================= */
-  const storedUser = JSON.parse(localStorage.getItem("user"));
+  const storedUser = getAccount();
   const userName = storedUser?.name || "User";
 
   const getGreeting = () => {

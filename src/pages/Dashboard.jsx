@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { readJSON } from "../lib/storage";
+import { getAccount, signOut } from "../lib/auth";
 import Sidebar from "../components/Sidebar";
 import Topbar from "../components/Topbar";
 import TimeTracker from "./TimeTracker";
@@ -23,7 +24,7 @@ function Dashboard({ setUser, darkMode, setDarkMode }) {
   const [, forceUpdate] = useState(0);
   const [activeCourse, setActiveCourse] = useState(null);
 
-  const user = JSON.parse(localStorage.getItem("user"));
+  const user = getAccount();
 
   const getCourseProgress = (courseName, totalLessons) => {
     const data = readJSON(`course_${courseName}_summary`, null);
@@ -48,7 +49,7 @@ function Dashboard({ setUser, darkMode, setDarkMode }) {
           setActiveCourse(null);
         }}
         logout={() => {
-          localStorage.removeItem("user");
+          signOut();
           setUser(null);
         }}
       />
