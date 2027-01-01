@@ -19,20 +19,14 @@ function CourseProgress({ course, goBack }) {
   /* ================= SAVE COURSE SUMMARY ================= */
   useEffect(() => {
     // Extra tasks must not push a course past 100%.
-    const completed = Math.min(
-      tasks.filter((t) => t.progress === 100).length,
-      TOTAL_LESSONS
-    );
+    const completed = Math.min(tasks.filter((t) => t.progress === 100).length, TOTAL_LESSONS);
 
-    const percent =
-      TOTAL_LESSONS === 0
-        ? 0
-        : Math.round((completed / TOTAL_LESSONS) * 100);
+    const percent = TOTAL_LESSONS === 0 ? 0 : Math.round((completed / TOTAL_LESSONS) * 100);
 
     writeJSON(`${storageKey}_summary`, {
       completedLessons: completed,
       totalLessons: TOTAL_LESSONS,
-      progress: percent
+      progress: percent,
     });
   }, [tasks, storageKey, TOTAL_LESSONS]);
 
@@ -52,9 +46,8 @@ function CourseProgress({ course, goBack }) {
         task,
         deadline,
         progress,
-        status:
-          progress === 100 ? "Completed" : "In Progress"
-      }
+        status: progress === 100 ? "Completed" : "In Progress",
+      },
     ]);
 
     setTask("");
@@ -95,9 +88,7 @@ function CourseProgress({ course, goBack }) {
         <select
           aria-label="Status"
           value={progress}
-          onChange={(e) =>
-            setProgress(Number(e.target.value))
-          }
+          onChange={(e) => setProgress(Number(e.target.value))}
         >
           <option value={0}>In Progress</option>
           <option value={100}>Completed</option>
@@ -113,48 +104,42 @@ function CourseProgress({ course, goBack }) {
 
       {/* TABLE */}
       <div className="progress-table-wrapper">
-  <table className="progress-table">
-        <thead>
-          <tr>
-            <th>Task</th>
-            <th>Status</th>
-            <th>Deadline</th>
-            <th>Progress</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          {tasks.map((t) => (
-            <tr key={t.id}>
-              <td>{t.task}</td>
-              <td>{t.status}</td>
-              <td>{t.deadline}</td>
-              <td>{t.progress}%</td>
-              <td>
-                <button
-                  className="danger"
-                  onClick={() => deleteTask(t.id)}
-                >
-                  Delete
-                </button>
-              </td>
-            </tr>
-          ))}
-
-          {tasks.length === 0 && (
+        <table className="progress-table">
+          <thead>
             <tr>
-              <td
-                colSpan="5"
-                style={{ textAlign: "center" }}
-              >
-                No tasks added yet
-              </td>
+              <th>Task</th>
+              <th>Status</th>
+              <th>Deadline</th>
+              <th>Progress</th>
+              <th>Actions</th>
             </tr>
-          )}
-        </tbody>
+          </thead>
+
+          <tbody>
+            {tasks.map((t) => (
+              <tr key={t.id}>
+                <td>{t.task}</td>
+                <td>{t.status}</td>
+                <td>{t.deadline}</td>
+                <td>{t.progress}%</td>
+                <td>
+                  <button className="danger" onClick={() => deleteTask(t.id)}>
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            ))}
+
+            {tasks.length === 0 && (
+              <tr>
+                <td colSpan="5" style={{ textAlign: "center" }}>
+                  No tasks added yet
+                </td>
+              </tr>
+            )}
+          </tbody>
         </table>
-</div>
+      </div>
     </div>
   );
 }

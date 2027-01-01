@@ -1,17 +1,13 @@
 function CourseCard({ title, lessons, completed, image, onContinue }) {
   // calculate progress safely
-  const progress =
-    lessons > 0 ? Math.round((completed / lessons) * 100) : 0;
+  const progress = lessons > 0 ? Math.round((completed / lessons) * 100) : 0;
 
   //  check if course finished
   const isCompleted = lessons > 0 && completed >= lessons;
 
   return (
     <div className="course-card">
-      <div
-        className="course-image"
-        style={{ backgroundImage: `url(${image})` }}
-      >
+      <div className="course-image" style={{ backgroundImage: `url(${image})` }}>
         <span className="course-title">{title}</span>
       </div>
 
@@ -21,10 +17,7 @@ function CourseCard({ title, lessons, completed, image, onContinue }) {
         </p>
 
         <div className="progress-bar">
-          <div
-            className="progress-fill"
-            style={{ width: `${progress}%` }}
-          />
+          <div className="progress-fill" style={{ width: `${progress}%` }} />
         </div>
 
         <button

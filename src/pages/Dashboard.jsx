@@ -32,7 +32,7 @@ function Dashboard({ setUser, darkMode, setDarkMode }) {
     return {
       completed: data?.completedLessons || 0,
       lessons: data?.totalLessons || totalLessons,
-      progress: data?.progress || 0
+      progress: data?.progress || 0,
     };
   };
 
@@ -56,10 +56,7 @@ function Dashboard({ setUser, darkMode, setDarkMode }) {
 
       <main className="main">
         {/* ✅ Pass darkMode props to Topbar */}
-        <Topbar
-          darkMode={darkMode}
-          setDarkMode={setDarkMode}
-        />
+        <Topbar darkMode={darkMode} setDarkMode={setDarkMode} />
 
         {/* ================= COURSE PROGRESS PAGE ================= */}
         {activeCourse && (

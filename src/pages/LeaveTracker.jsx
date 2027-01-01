@@ -140,25 +140,33 @@ function Calendar({ month, year, setMonth, setYear, leaves, onSelectDate }) {
     <div className="calendar-wrapper">
       {/* HEADER */}
       <div className="calendar-header">
-        <button type="button" aria-label="Previous month" onClick={prevMonth}>◀</button>
+        <button type="button" aria-label="Previous month" onClick={prevMonth}>
+          ◀
+        </button>
         <h4>
           {new Date(year, month).toLocaleString("default", {
             month: "long",
             year: "numeric",
           })}
         </h4>
-        <button type="button" aria-label="Next month" onClick={nextMonth}>▶</button>
+        <button type="button" aria-label="Next month" onClick={nextMonth}>
+          ▶
+        </button>
       </div>
 
       {/* DAYS */}
       <div className="calendar-grid">
         {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => (
-          <div key={d} className="day-label">{d}</div>
+          <div key={d} className="day-label">
+            {d}
+          </div>
         ))}
 
-        {Array(firstDay).fill("").map((_, i) => (
-          <div key={`empty-${i}`} />
-        ))}
+        {Array(firstDay)
+          .fill("")
+          .map((_, i) => (
+            <div key={`empty-${i}`} />
+          ))}
 
         {[...Array(daysInMonth)].map((_, i) => {
           const dateStr = `${year}-${month + 1}-${i + 1}`;
@@ -190,14 +198,7 @@ function DonutChart({ percent }) {
   return (
     <div className="donut">
       <svg width="160" height="160">
-        <circle
-          cx="80"
-          cy="80"
-          r="60"
-          stroke="#e5e7eb"
-          strokeWidth="14"
-          fill="none"
-        />
+        <circle cx="80" cy="80" r="60" stroke="#e5e7eb" strokeWidth="14" fill="none" />
         <circle
           cx="80"
           cy="80"
@@ -208,14 +209,7 @@ function DonutChart({ percent }) {
           strokeDasharray={`${dash} 999`}
           transform="rotate(-90 80 80)"
         />
-        <text
-          x="50%"
-          y="50%"
-          dy="8"
-          textAnchor="middle"
-          fontSize="22"
-          fontWeight="700"
-        >
+        <text x="50%" y="50%" dy="8" textAnchor="middle" fontSize="22" fontWeight="700">
           {percent}%
         </text>
       </svg>
@@ -223,4 +217,3 @@ function DonutChart({ percent }) {
     </div>
   );
 }
-

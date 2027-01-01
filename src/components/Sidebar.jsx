@@ -42,5 +42,3 @@ function Sidebar({ setView, currentView, logout }) {
 }
 
 export default Sidebar;
-
-  

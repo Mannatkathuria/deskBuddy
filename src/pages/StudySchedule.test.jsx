@@ -36,7 +36,7 @@ describe("StudySchedule Component", () => {
         day: "Monday",
         startTime: "09:00",
         endTime: "10:00",
-      })
+      }),
     ).toBe(true);
 
     expect(isValidSchedule({})).toBe(false);
@@ -51,7 +51,7 @@ describe("StudySchedule Component", () => {
           startTime: "09:00",
           endTime: "10:00",
         },
-      ])
+      ]),
     ).toBe(true);
   });
 
@@ -92,8 +92,8 @@ describe("StudySchedule Component", () => {
 
     expect(
       screen.getByText(
-        /Storage quota reached or unavailable\. Your schedule changes could not be saved\./i
-      )
+        /Storage quota reached or unavailable\. Your schedule changes could not be saved\./i,
+      ),
     ).toBeInTheDocument();
   });
 
@@ -167,9 +167,7 @@ describe("StudySchedule Component", () => {
     });
     fireEvent.click(submitBtn);
 
-    expect(
-      screen.getByText(/End time must be later than start time/i)
-    ).toBeInTheDocument();
+    expect(screen.getByText(/End time must be later than start time/i)).toBeInTheDocument();
   });
 
   test("toggles completion and deletes a session", () => {
@@ -218,8 +216,6 @@ describe("StudySchedule Component", () => {
     const sundayTab = screen.getByRole("button", { name: /^Sunday/i });
     fireEvent.click(sundayTab);
 
-    expect(
-      screen.getByText(/No sessions scheduled for Sunday/i)
-    ).toBeInTheDocument();
+    expect(screen.getByText(/No sessions scheduled for Sunday/i)).toBeInTheDocument();
   });
 });

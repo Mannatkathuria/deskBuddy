@@ -24,44 +24,47 @@ function Login({ setPage, setUser, darkMode, setDarkMode }) {
   return (
     <div className="auth-wrapper">
       <button
-  type="button"
-  className="theme-toggle auth-theme-toggle"
-  onClick={() => setDarkMode((current) => !current)}
->
-  {darkMode ? "☀️ Light Mode" : "🌙 Dark Mode"}
-</button>
+        type="button"
+        className="theme-toggle auth-theme-toggle"
+        onClick={() => setDarkMode((current) => !current)}
+      >
+        {darkMode ? "☀️ Light Mode" : "🌙 Dark Mode"}
+      </button>
       <div className="auth-left">
         <h2>Login</h2>
         <p className="subtitle">Enter your account details</p>
 
         <form className="auth-form" onSubmit={handleLogin}>
-        <input id="login-username" aria-label="Username" autoComplete="username" placeholder="Username" />
-        <input
-          id="login-password" aria-label="Password" autoComplete="current-password"
-          type="password"
-          placeholder="Password"
-        />
+          <input
+            id="login-username"
+            aria-label="Username"
+            autoComplete="username"
+            placeholder="Username"
+          />
+          <input
+            id="login-password"
+            aria-label="Password"
+            autoComplete="current-password"
+            type="password"
+            placeholder="Password"
+          />
 
-        <span className="forgot">Forgot Password?</span>
+          <span className="forgot">Forgot Password?</span>
 
-        {error && (
-          <p className="form-error" role="alert">
-            {error}
-          </p>
-        )}
+          {error && (
+            <p className="form-error" role="alert">
+              {error}
+            </p>
+          )}
 
-        <button type="submit" className="primary-btn">
-          Login
-        </button>
+          <button type="submit" className="primary-btn">
+            Login
+          </button>
         </form>
 
         <div className="switch-row">
           <span>Don’t have an account?</span>
-          <button
-            type="button"
-            className="switch-btn"
-            onClick={() => setPage("signup")}
-          >
+          <button type="button" className="switch-btn" onClick={() => setPage("signup")}>
             Sign up
           </button>
         </div>
@@ -75,11 +78,7 @@ function Login({ setPage, setUser, darkMode, setDarkMode }) {
           </h1>
           <p>Login to access your account</p>
 
-          <img
-            src={loginImg}
-            alt=""
-            className="welcome-img"
-          />
+          <img src={loginImg} alt="" className="welcome-img" />
         </div>
       </div>
     </div>

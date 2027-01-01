@@ -1,11 +1,7 @@
 function Topbar({ darkMode, setDarkMode }) {
   return (
     <div className="topbar">
-      <input
-        type="search"
-        placeholder="Search..."
-        aria-label="Search"
-      />
+      <input type="search" placeholder="Search..." aria-label="Search" />
 
       <button
         type="button"

@@ -10,9 +10,7 @@ function App() {
   const [page, setPage] = useState("login");
   const [user, setUser] = useState(getSessionUser);
 
-  const [darkMode, setDarkMode] = useState(
-    readItem("theme") === "dark"
-  );
+  const [darkMode, setDarkMode] = useState(readItem("theme") === "dark");
 
   useEffect(() => {
     if (darkMode) {
@@ -25,29 +23,14 @@ function App() {
   }, [darkMode]);
 
   if (user) {
-    return (
-      <Dashboard
-        setUser={setUser}
-        darkMode={darkMode}
-        setDarkMode={setDarkMode}
-      />
-    );
+    return <Dashboard setUser={setUser} darkMode={darkMode} setDarkMode={setDarkMode} />;
   }
 
- return page === "login" ? (
-  <Login
-    setPage={setPage}
-    setUser={setUser}
-    darkMode={darkMode}
-    setDarkMode={setDarkMode}
-  />
-) : (
-  <Signup
-    setPage={setPage}
-    darkMode={darkMode}
-    setDarkMode={setDarkMode}
-  />
-);
+  return page === "login" ? (
+    <Login setPage={setPage} setUser={setUser} darkMode={darkMode} setDarkMode={setDarkMode} />
+  ) : (
+    <Signup setPage={setPage} darkMode={darkMode} setDarkMode={setDarkMode} />
+  );
 }
 
 export default App;

@@ -3,7 +3,8 @@ import useStoredState from "../hooks/useStoredState";
 import { isRecordList, readItem, removeItem } from "../lib/storage";
 import { getAccount } from "../lib/auth";
 
-const isTimer = (t) => Number.isFinite(t?.elapsed) && (t.startedAt === null || Number.isFinite(t.startedAt));
+const isTimer = (t) =>
+  Number.isFinite(t?.elapsed) && (t.startedAt === null || Number.isFinite(t.startedAt));
 
 // Older versions saved only the start time of a running timer.
 const loadLegacyTimer = () => ({
@@ -31,9 +32,7 @@ function TimeTracker() {
   const [now, setNow] = useState(() => Date.now());
 
   const isRunning = timer.startedAt !== null;
-  const runningSeconds = isRunning
-    ? Math.max(0, Math.floor((now - timer.startedAt) / 1000))
-    : 0;
+  const runningSeconds = isRunning ? Math.max(0, Math.floor((now - timer.startedAt) / 1000)) : 0;
   const seconds = timer.elapsed + runningSeconds;
 
   useEffect(() => {
@@ -50,7 +49,7 @@ function TimeTracker() {
 
     return `${String(h).padStart(2, "0")} : ${String(m).padStart(
       2,
-      "0"
+      "0",
     )} : ${String(s).padStart(2, "0")}`;
   };
 
@@ -115,17 +114,35 @@ function TimeTracker() {
         <svg width="220" height="220" viewBox="0 0 200 200">
           <circle cx="100" cy="100" r="90" fill="white" stroke="#296374" strokeWidth="8" />
 
-          <line x1="100" y1="100" x2="100" y2="55"
-            stroke="#296374" strokeWidth="6"
-            transform={`rotate(${hourAngle},100,100)`} />
+          <line
+            x1="100"
+            y1="100"
+            x2="100"
+            y2="55"
+            stroke="#296374"
+            strokeWidth="6"
+            transform={`rotate(${hourAngle},100,100)`}
+          />
 
-          <line x1="100" y1="100" x2="100" y2="40"
-            stroke="#629FAD" strokeWidth="4"
-            transform={`rotate(${minuteAngle},100,100)`} />
+          <line
+            x1="100"
+            y1="100"
+            x2="100"
+            y2="40"
+            stroke="#629FAD"
+            strokeWidth="4"
+            transform={`rotate(${minuteAngle},100,100)`}
+          />
 
-          <line x1="100" y1="105" x2="100" y2="30"
-            stroke="#e11d48" strokeWidth="2"
-            transform={`rotate(${secondAngle},100,100)`} />
+          <line
+            x1="100"
+            y1="105"
+            x2="100"
+            y2="30"
+            stroke="#e11d48"
+            strokeWidth="2"
+            transform={`rotate(${secondAngle},100,100)`}
+          />
         </svg>
 
         <h1 className="time-display">{formatTime(seconds)}</h1>
@@ -156,9 +173,7 @@ function TimeTracker() {
         </div>
 
         {todaySessions.length === 0 ? (
-          <p className="empty">
-            Start tracking to record your first session 🚀
-          </p>
+          <p className="empty">Start tracking to record your first session 🚀</p>
         ) : (
           todaySessions.map((s) => (
             <div key={s.id} className="session-item">

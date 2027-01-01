@@ -19,12 +19,12 @@ async function derive(password, salt, iterations) {
     new TextEncoder().encode(password),
     "PBKDF2",
     false,
-    ["deriveBits"]
+    ["deriveBits"],
   );
   const bits = await crypto.subtle.deriveBits(
     { name: "PBKDF2", hash: "SHA-256", salt, iterations },
     key,
-    256
+    256,
   );
   return toHex(bits);
 }

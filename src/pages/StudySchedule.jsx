@@ -1,14 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 
-const DAYS_OF_WEEK = [
-  "Monday",
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday",
-  "Sunday",
-];
+const DAYS_OF_WEEK = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
 const PRESET_SUBJECTS = [
   "Mathematics",
@@ -69,15 +61,7 @@ const DEFAULT_SCHEDULE = [
  * @returns {string} Name of the day matching DAYS_OF_WEEK.
  */
 export const getTodayDayName = (date = new Date()) => {
-  const dayNames = [
-    "Sunday",
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-  ];
+  const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   return dayNames[date.getDay()];
 };
 
@@ -233,15 +217,12 @@ function StudySchedule() {
   // Save to localStorage on change with error handling
   useEffect(() => {
     try {
-      localStorage.setItem(
-        "deskbuddy_study_schedule",
-        JSON.stringify(schedule)
-      );
+      localStorage.setItem("deskbuddy_study_schedule", JSON.stringify(schedule));
       setStorageError("");
     } catch (err) {
       console.error("Failed to save schedule to localStorage:", err);
       setStorageError(
-        "Storage quota reached or unavailable. Your schedule changes could not be saved."
+        "Storage quota reached or unavailable. Your schedule changes could not be saved.",
       );
     }
   }, [schedule]);
@@ -323,9 +304,7 @@ function StudySchedule() {
    */
   const toggleCompleted = (id) => {
     setSchedule((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, completed: !item.completed } : item
-      )
+      prev.map((item) => (item.id === id ? { ...item, completed: !item.completed } : item)),
     );
   };
 
@@ -341,8 +320,7 @@ function StudySchedule() {
   const filteredSchedule =
     selectedDay === "All"
       ? [...schedule].sort((a, b) => {
-          const dayDiff =
-            DAYS_OF_WEEK.indexOf(a.day) - DAYS_OF_WEEK.indexOf(b.day);
+          const dayDiff = DAYS_OF_WEEK.indexOf(a.day) - DAYS_OF_WEEK.indexOf(b.day);
           if (dayDiff !== 0) return dayDiff;
           return a.startTime.localeCompare(b.startTime);
         })
@@ -363,9 +341,7 @@ function StudySchedule() {
   }, 0);
 
   const totalStudyHoursFormatted =
-    totalMinutes > 0
-      ? `${Math.floor(totalMinutes / 60)}h ${totalMinutes % 60}m`
-      : "0h";
+    totalMinutes > 0 ? `${Math.floor(totalMinutes / 60)}h ${totalMinutes % 60}m` : "0h";
 
   return (
     <div className="schedule-container">
@@ -404,9 +380,7 @@ function StudySchedule() {
         <div className="metric-card">
           <span className="metric-label">Progress</span>
           <span className="metric-value">
-            {totalSessions > 0
-              ? `${Math.round((completedSessions / totalSessions) * 100)}%`
-              : "0%"}
+            {totalSessions > 0 ? `${Math.round((completedSessions / totalSessions) * 100)}%` : "0%"}
           </span>
         </div>
       </div>
@@ -441,9 +415,7 @@ function StudySchedule() {
                       type="button"
                       key={sub}
                       className="preset-chip"
-                      onClick={() =>
-                        setFormData((prev) => ({ ...prev, subject: sub }))
-                      }
+                      onClick={() => setFormData((prev) => ({ ...prev, subject: sub }))}
                     >
                       {sub}
                     </button>
@@ -522,11 +494,7 @@ function StudySchedule() {
               <button type="submit" className="primary-btn">
                 Save to Schedule
               </button>
-              <button
-                type="button"
-                className="secondary-btn"
-                onClick={() => setShowAddForm(false)}
-              >
+              <button type="button" className="secondary-btn" onClick={() => setShowAddForm(false)}>
                 Cancel
               </button>
             </div>
@@ -570,11 +538,7 @@ function StudySchedule() {
       {/* Schedule Items List */}
       <div className="schedule-list-section">
         <div className="schedule-list-header">
-          <h3>
-            {selectedDay === "All"
-              ? "All Scheduled Sessions"
-              : `${selectedDay}'s Timetable`}
-          </h3>
+          <h3>{selectedDay === "All" ? "All Scheduled Sessions" : `${selectedDay}'s Timetable`}</h3>
           <span className="schedule-items-count">
             {filteredSchedule.length} session
             {filteredSchedule.length === 1 ? "" : "s"}
@@ -606,12 +570,9 @@ function StudySchedule() {
                 session.day,
                 session.startTime,
                 session.endTime,
-                currentTime
+                currentTime,
               );
-              const duration = calculateDuration(
-                session.startTime,
-                session.endTime
-              );
+              const duration = calculateDuration(session.startTime, session.endTime);
 
               return (
                 <div
@@ -622,28 +583,18 @@ function StudySchedule() {
                 >
                   <div className="schedule-card-left">
                     <div className="schedule-time-box">
-                      <span className="time-start">
-                        {formatTime12(session.startTime)}
-                      </span>
+                      <span className="time-start">{formatTime12(session.startTime)}</span>
                       <span className="time-divider">↓</span>
-                      <span className="time-end">
-                        {formatTime12(session.endTime)}
-                      </span>
-                      {duration && (
-                        <span className="time-duration">{duration}</span>
-                      )}
+                      <span className="time-end">{formatTime12(session.endTime)}</span>
+                      {duration && <span className="time-duration">{duration}</span>}
                     </div>
                   </div>
 
                   <div className="schedule-card-middle">
                     <div className="schedule-card-topline">
-                      <span className="schedule-subject-name">
-                        {session.subject}
-                      </span>
+                      <span className="schedule-subject-name">{session.subject}</span>
                       {session.day && selectedDay === "All" && (
-                        <span className="schedule-day-badge">
-                          {session.day}
-                        </span>
+                        <span className="schedule-day-badge">{session.day}</span>
                       )}
                       <span
                         className={`schedule-priority-pill priority-${(
@@ -652,11 +603,7 @@ function StudySchedule() {
                       >
                         {session.priority || "Medium"}
                       </span>
-                      {activeNow && (
-                        <span className="schedule-now-badge">
-                          🟢 Active Now
-                        </span>
-                      )}
+                      {activeNow && <span className="schedule-now-badge">🟢 Active Now</span>}
                     </div>
 
                     {session.topic ? (
@@ -668,15 +615,9 @@ function StudySchedule() {
 
                   <div className="schedule-card-right">
                     <button
-                      className={`schedule-complete-btn ${
-                        session.completed ? "btn-done" : ""
-                      }`}
+                      className={`schedule-complete-btn ${session.completed ? "btn-done" : ""}`}
                       onClick={() => toggleCompleted(session.id)}
-                      title={
-                        session.completed
-                          ? "Mark as uncompleted"
-                          : "Mark as completed"
-                      }
+                      title={session.completed ? "Mark as uncompleted" : "Mark as completed"}
                     >
                       {session.completed ? "✅ Completed" : "Mark Done"}
                     </button>

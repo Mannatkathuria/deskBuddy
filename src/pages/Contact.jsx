@@ -4,7 +4,7 @@ const Contact = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    message: ""
+    message: "",
   });
 
   const [errors, setErrors] = useState({});
@@ -13,7 +13,7 @@ const Contact = () => {
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
@@ -45,7 +45,6 @@ const Contact = () => {
     if (Object.keys(validationErrors).length === 0) {
       setErrors({});
       setSubmitted(true);
-
     } else {
       setErrors(validationErrors);
     }
@@ -55,12 +54,13 @@ const Contact = () => {
     <div className="contact-container">
       <h2>Contact Us</h2>
 
-      {submitted && <p className="success" role="status">
-        This form is not connected to a server yet, so your message has not been sent.
-      </p>}
+      {submitted && (
+        <p className="success" role="status">
+          This form is not connected to a server yet, so your message has not been sent.
+        </p>
+      )}
 
       <form noValidate onSubmit={handleSubmit} className="contact-form">
-        
         <div className="form-group">
           <label htmlFor="contact-name">Name</label>
           <input

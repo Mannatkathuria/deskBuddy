@@ -7,6 +7,7 @@ This project showcases component-based architecture, efficient state management,
 ---
 
 ## 🚀 Preview
+
 ![Dashboard Screenshot](./src/assets/homepage.png)
 ![Time Tracker](./src/assets/timetracker.png)
 ![To Do Section](./src/assets/todo.png)
@@ -16,29 +17,30 @@ This project showcases component-based architecture, efficient state management,
 
 ## ✨ Features
 
-* 🔐 **Authentication**: Functional Sign Up & Login system.
-* 📊 **Course Tracking**: Visualize academic progress with dynamic progress bars.
-* ⏱️ **Study Time Tracker**: Integrated Start/Stop/Reset timer for deep work sessions.
-* ⚡ **Harry Potter–Themed To-Do Board**: Manage tasks with a touch of magic.
-* 📅 **Study Schedule**: Plan your daily study timetable with subject tags, custom time slots, day-by-day schedule views, and completion tracking.
-* 📅 **Leave Tracker**: Log absences with a calendar view and visual donut charts.
-* 💾 **Persistent Storage**: All data is saved to `localStorage`, so your progress stays even after a refresh.
-* 📱 **Responsive Design**: Clean UI optimized for various screen sizes.
+- 🔐 **Authentication**: Functional Sign Up & Login system.
+- 📊 **Course Tracking**: Visualize academic progress with dynamic progress bars.
+- ⏱️ **Study Time Tracker**: Integrated Start/Stop/Reset timer for deep work sessions.
+- ⚡ **Harry Potter–Themed To-Do Board**: Manage tasks with a touch of magic.
+- 📅 **Study Schedule**: Plan your daily study timetable with subject tags, custom time slots, day-by-day schedule views, and completion tracking.
+- 📅 **Leave Tracker**: Log absences with a calendar view and visual donut charts.
+- 💾 **Persistent Storage**: All data is saved to `localStorage`, so your progress stays even after a refresh.
+- 📱 **Responsive Design**: Clean UI optimized for various screen sizes.
 
 ---
 
 ## 🧠 Tech Stack
 
-| Layer | Technology |
-| :--- | :--- |
-| **Frontend** | React.js |
-| **Styling** | CSS3 (Custom Properties) |
-| **Storage** | LocalStorage API |
-| **Icons** | FontAwesome / Lucide React (optional) |
+| Layer        | Technology                            |
+| :----------- | :------------------------------------ |
+| **Frontend** | React.js                              |
+| **Styling**  | CSS3 (Custom Properties)              |
+| **Storage**  | LocalStorage API                      |
+| **Icons**    | FontAwesome / Lucide React (optional) |
 
 ---
 
 ## 📂 Folder Structure
+
 ```text
 desk-buddy/
 ├── public/              # Static assets (favicon, index.html)
@@ -61,19 +63,24 @@ desk-buddy/
 ```
 
 ## 🛠️ Getting Started (Local Setup)
+
 Follow these steps to get a local copy up and running:
 
 ## 1️⃣ Clone the repository
+
 ```bash
 git clone [https://github.com/your-username/desk-buddy.git](https://github.com/your-username/desk-buddy.git)
 cd desk-buddy
 ```
+
 ## 2️⃣ Install Dependencies
+
 ```bash
 npm install
 ```
 
 ## 3️⃣ Start the Development Server
+
 ```bash
 npm start
 ```
@@ -81,5 +88,6 @@ npm start
 Your app will run at: http://localhost:3000
 
 ## 👩‍🎓 Authors
-Created with ❤️ by Sabeena 
+
+Created with ❤️ by Sabeena
 a project built to bridge the gap between UI design and frontend logic, especially for engineering students.

@@ -22,7 +22,7 @@ test("keeps the correct time when the view is closed and reopened", () => {
 test("does not count earlier days in today's total", () => {
   localStorage.setItem(
     "sessions",
-    JSON.stringify([{ id: Date.parse("2026-03-09T10:00:00"), duration: 500 }])
+    JSON.stringify([{ id: Date.parse("2026-03-09T10:00:00"), duration: 500 }]),
   );
   render(<TimeTracker />);
   expect(screen.getByText(/Start tracking to record/)).toBeInTheDocument();
