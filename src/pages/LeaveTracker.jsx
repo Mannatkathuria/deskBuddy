@@ -19,16 +19,19 @@ function LeaveTracker() {
   const [reason, setReason] = useState("");
 
   const addLeave = () => {
-    if (!reason) return alert("Please enter reason");
+    if (!reason.trim()) return alert("Please enter reason");
 
-    setLeaves([...leaves, { date: selectedDate, reason }]);
+    // One leave per day.
+    if (!leaves.some((l) => l.date === selectedDate)) {
+      setLeaves([...leaves, { date: selectedDate, reason: reason.trim() }]);
+    }
     setSelectedDate(null);
     setReason("");
   };
 
   const leaveCount = leaves.length;
   const leavePercent = workingDays
-    ? Math.round((leaveCount / workingDays) * 100)
+    ? Math.min(100, Math.round((leaveCount / workingDays) * 100))
     : 0;
 
   return (
@@ -41,7 +44,8 @@ function LeaveTracker() {
         <input
           type="number"
           value={workingDays}
-          onChange={(e) => setWorkingDays(Number(e.target.value))}
+          min="0"
+          onChange={(e) => setWorkingDays(Math.max(0, Number(e.target.value)))}
         />
       </div>
 

@@ -4,7 +4,7 @@ function CourseCard({ title, lessons, completed, image, onContinue }) {
     lessons > 0 ? Math.round((completed / lessons) * 100) : 0;
 
   //  check if course finished
-  const isCompleted = completed >= lessons;
+  const isCompleted = lessons > 0 && completed >= lessons;
 
   return (
     <div className="course-card">

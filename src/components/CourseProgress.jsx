@@ -1,19 +1,12 @@
 import { useState, useEffect } from "react";
+import { COURSES } from "../constants/courses";
 import useStoredState from "../hooks/useStoredState";
 import { isRecordList, writeJSON } from "../lib/storage";
 
 function CourseProgress({ course, goBack }) {
   const storageKey = `course_${course}`;
 
-  /*  COURSE TOTAL LESSONS */
-  const COURSE_TOTALS = {
-    Mathematics: 20,
-    Physics: 18,
-    PPS: 6,
-    BEE: 22
-  };
-
-  const TOTAL_LESSONS = COURSE_TOTALS[course] || 0;
+  const TOTAL_LESSONS = COURSES.find((c) => c.name === course)?.totalLessons ?? 0;
 
   /* ================= LOAD TASKS ================= */
   const [tasks, setTasks] = useStoredState(storageKey, [], isRecordList);
@@ -24,9 +17,11 @@ function CourseProgress({ course, goBack }) {
 
   /* ================= SAVE COURSE SUMMARY ================= */
   useEffect(() => {
-    const completed = tasks.filter(
-      (t) => t.progress === 100
-    ).length;
+    // Extra tasks must not push a course past 100%.
+    const completed = Math.min(
+      tasks.filter((t) => t.progress === 100).length,
+      TOTAL_LESSONS
+    );
 
     const percent =
       TOTAL_LESSONS === 0

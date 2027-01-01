@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { COURSES } from "../constants/courses";
 import { readJSON } from "../lib/storage";
 import { getAccount, signOut } from "../lib/auth";
 import Sidebar from "../components/Sidebar";
@@ -21,7 +22,6 @@ import StudySchedule from "./StudySchedule";
  */
 function Dashboard({ setUser, darkMode, setDarkMode }) {
   const [view, setView] = useState("dashboard");
-  const [, forceUpdate] = useState(0);
   const [activeCourse, setActiveCourse] = useState(null);
 
   const user = getAccount();
@@ -68,7 +68,6 @@ function Dashboard({ setUser, darkMode, setDarkMode }) {
             course={activeCourse}
             goBack={() => {
               setActiveCourse(null);
-              forceUpdate(n => n + 1);
             }}
           />
         )}
@@ -101,33 +100,15 @@ function Dashboard({ setUser, darkMode, setDarkMode }) {
             <h2>My Courses</h2>
 
             <div className="courses-grid">
-              <CourseCard
-                title="Mathematics"
-                {...getCourseProgress("Mathematics", 20)}
-                image="https://images.unsplash.com/photo-1509228468518-180dd4864904"
-                onContinue={openCourse}
-              />
-
-              <CourseCard
-                title="Physics"
-                {...getCourseProgress("Physics", 18)}
-                image="https://t3.ftcdn.net/jpg/01/97/49/40/360_F_197494079_U9dM6IxEBzdUmrhe3DFxyi8L0aFGtQME.jpg"
-                onContinue={openCourse}
-              />
-
-              <CourseCard
-                title="PPS"
-                {...getCourseProgress("PPS", 6)}
-                image="https://images.unsplash.com/photo-1515879218367-8466d910aaa4"
-                onContinue={openCourse}
-              />
-
-              <CourseCard
-                title="BEE"
-                {...getCourseProgress("BEE", 22)}
-                image="https://play-lh.googleusercontent.com/Nw1chszQ6BOtLJYQEI8cySx3a6muFCb5yL1O49Btmxv7mfd_IWexKur4gkkrfdYKJDG_"
-                onContinue={openCourse}
-              />
+              {COURSES.map(({ name, totalLessons, image }) => (
+                <CourseCard
+                  key={name}
+                  title={name}
+                  {...getCourseProgress(name, totalLessons)}
+                  image={image}
+                  onContinue={openCourse}
+                />
+              ))}
             </div>
           </>
         )}
