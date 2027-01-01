@@ -1,5 +1,15 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useEffect } from "react";
+import useStoredState from "../hooks/useStoredState";
+import { isRecordList, readItem, removeItem } from "../lib/storage";
 import { getAccount } from "../lib/auth";
+
+const isTimer = (t) => Number.isFinite(t?.elapsed) && (t.startedAt === null || Number.isFinite(t.startedAt));
+
+// Older versions saved only the start time of a running timer.
+const loadLegacyTimer = () => ({
+  startedAt: Number(readItem("runningStart")) || null,
+  elapsed: 0,
+});
 
 function TimeTracker() {
   /* ================= USER ================= */
@@ -14,30 +24,23 @@ function TimeTracker() {
   };
 
   /* ================= STATE ================= */
-  const [seconds, setSeconds] = useState(0);
-  const [isRunning, setIsRunning] = useState(false);
-  const [sessions, setSessions] = useState(
-    JSON.parse(localStorage.getItem("sessions")) || []
-  );
+  // Time is derived from timestamps, so it stays correct after a reload,
+  // a view change or a throttled background tab.
+  const [timer, setTimer] = useStoredState("timer", loadLegacyTimer(), isTimer);
+  const [sessions, setSessions] = useStoredState("sessions", [], isRecordList);
+  const [now, setNow] = useState(() => Date.now());
 
-  const timerRef = useRef(null);
-  const startTimeRef = useRef(null);
+  const isRunning = timer.startedAt !== null;
+  const runningSeconds = isRunning
+    ? Math.max(0, Math.floor((now - timer.startedAt) / 1000))
+    : 0;
+  const seconds = timer.elapsed + runningSeconds;
 
-  /* ================= LOAD SAVED TIMER ================= */
   useEffect(() => {
-    const savedStart = localStorage.getItem("runningStart");
-
-    if (savedStart) {
-      const diff = Math.floor((Date.now() - Number(savedStart)) / 1000);
-      setSeconds(diff);
-      start(); // auto resume
-    }
-  }, []);
-
-  /* ================= SAVE SESSIONS ================= */
-  useEffect(() => {
-    localStorage.setItem("sessions", JSON.stringify(sessions));
-  }, [sessions]);
+    if (!isRunning) return undefined;
+    const id = setInterval(() => setNow(Date.now()), 500);
+    return () => clearInterval(id);
+  }, [isRunning]);
 
   /* ================= FORMAT TIME ================= */
   const formatTime = (total) => {
@@ -54,60 +57,38 @@ function TimeTracker() {
   /* ================= TIMER ================= */
 
   const start = () => {
-    if (timerRef.current) return;
-
-    setIsRunning(true);
-    startTimeRef.current = Date.now();
-    localStorage.setItem("runningStart", startTimeRef.current);
-
-    timerRef.current = setInterval(() => {
-      setSeconds((prev) => prev + 1);
-    }, 1000);
+    const startedAt = Date.now();
+    setNow(startedAt);
+    setTimer((t) => ({ ...t, startedAt }));
   };
 
   const stop = () => {
-    clearInterval(timerRef.current);
-    timerRef.current = null;
-    setIsRunning(false);
+    const end = Date.now();
+    const duration = Math.floor((end - timer.startedAt) / 1000);
+    const clock = (time) =>
+      new Date(time).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
-    localStorage.removeItem("runningStart");
-
-    const end = new Date();
-    const startTime = new Date(startTimeRef.current);
-
-    const duration = Math.floor(
-      (end.getTime() - startTime.getTime()) / 1000
-    );
+    setTimer({ startedAt: null, elapsed: timer.elapsed + duration });
 
     if (duration > 0) {
-      const newSession = {
-        id: Date.now(),
-        duration,
-        start: startTime.toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
-        }),
-        end: end.toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
-        }),
-      };
-
-      setSessions((prev) => [newSession, ...prev]);
+      setSessions((prev) => [
+        { id: end, duration, start: clock(timer.startedAt), end: clock(end) },
+        ...prev,
+      ]);
     }
   };
 
   const reset = () => {
-    clearInterval(timerRef.current);
-    timerRef.current = null;
-    setSeconds(0);
-    setIsRunning(false);
-    localStorage.removeItem("runningStart");
+    removeItem("runningStart");
+    setTimer({ startedAt: null, elapsed: 0 });
   };
 
   /* ================= DAILY TOTAL ================= */
 
-  const totalToday = sessions.reduce((acc, s) => acc + s.duration, 0);
+  // A session id is the time it ended.
+  const today = new Date().toDateString();
+  const todaySessions = sessions.filter((s) => new Date(s.id).toDateString() === today);
+  const totalToday = todaySessions.reduce((acc, s) => acc + s.duration, 0);
 
   /* ================= CLOCK ANGLES ================= */
   const secondAngle = (seconds % 60) * 6;
@@ -174,12 +155,12 @@ function TimeTracker() {
           Total Today: <strong>{formatTime(totalToday)}</strong>
         </div>
 
-        {sessions.length === 0 ? (
+        {todaySessions.length === 0 ? (
           <p className="empty">
             Start tracking to record your first session 🚀
           </p>
         ) : (
-          sessions.map((s) => (
+          todaySessions.map((s) => (
             <div key={s.id} className="session-item">
               ⏱ {s.start} — {s.end}
               <span>{formatTime(s.duration)}</span>
